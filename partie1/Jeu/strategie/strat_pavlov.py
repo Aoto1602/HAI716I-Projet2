@@ -1,4 +1,4 @@
-from Jeu.strategie.strategy import Strategy
+from partie1.Jeu.strategie.strategy import Strategy
 
 
 class PAVLOV(Strategy):
