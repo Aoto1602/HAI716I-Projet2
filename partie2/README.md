@@ -53,7 +53,7 @@ Règles : majorité simple, communication sur succès, plus forte récompense cu
 | Commande | Résultat |
 |---|---|
 | `python3 main.py comparer --etape 1` | Règles du cours sur 100 parties |
-| `python3 main.py partie --regle Majorite_simple --graine 0` | Une partie tour par tour |
+| `python3 main.py partie --regle Communication_sur_succes --graine 0` | Une partie tour par tour |
 
 ## Étape 2 — nouvelles règles
 
@@ -68,7 +68,7 @@ Règles ajoutées : imitation, Win-Stay Lose-Shift, majorité à seuil.
 Pour ne comparer que certaines règles :
 
 ```bash
-python3 main.py comparer --regles Majorite_simple Imitation
+python3 main.py comparer --regles Communication_sur_succes Imitation
 ```
 
 ## Étape 3 — modifier le jeu
@@ -98,20 +98,39 @@ Même couleur : 3 points si c'est sa couleur préférée, 2 sinon. Couleurs diff
 
 ### Mémoire
 
-_(à compléter par : ...)_
+Deux changements, combinés :
+
+   - la longueur de la mémoire, la même pour tous les agents : 5, 10, 50 tours ou illimitée (--memoire N ; sans l'option, la mémoire est illimitée) ;
+   - la remise à zéro : à chaque tour, chaque agent a une probabilité d'oublier toute sa mémoire (--oubli P) : 0, 5 % ou 20 %.
+
 
 | Commande | Résultat |
 |---|---|
-| `python3 main.py comparer --etape 2 --memoire ...` | _(à compléter)_ |
-| _(commande de la mémoire propre à chaque agent)_ | _(à compléter)_ |
+| `python3 main.py comparer --etape 2 --memoire 5` | Mémoire 5, sans remise à zéro |
+| `python3 main.py comparer --etape 2 --memoire 5 --oubli 0.05` | Mémoire 5, remise à zéro 5 % |
+| `python3 main.py comparer --etape 2 --memoire 5 --oubli 0.2`                                                              | Mémoire 5, remise à zéro 20 %                |
+| `python3 main.py comparer --etape 2 --memoire 10`                                                                                                                          | Mémoire 10, sans remise à zéro                |
+| `python3 main.py comparer --etape 2 --memoire 10 --oubli 0.05`                                                                                                                                                                           | Mémoire 10, remise à zéro 5 %                |
+| `python3 main.py comparer --etape 2 --memoire 10 --oubli 0.2`                                                                                                                                                                                                                                         | Mémoire 10, remise à zéro 20 %                |
+| `python3 main.py comparer --etape 2 --memoire 50`                                                                                                                                                                                                                                                                                                      | Mémoire 50, sans remise à zéro                |
+| `python3 main.py comparer --etape 2 --memoire 50 --oubli 0.05`                                                                                                                                                                                                                                                                                                                                                       | Mémoire 50, remise à zéro 5 %                |
+| `python3 main.py comparer --etape 2 --memoire 50 --oubli 0.2`                                                                                                                                                                                                                                                                                                                                                                                                                     | 	Mémoire 50, remise à zéro 20 %                |
+| `python3 main.py comparer --etape 2`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 	Mémoire illimitée, sans remise à zéro (jeu de base)                |
+| `python3 main.py comparer --etape 2 --oubli 0.05`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 	Mémoire illimitée, remise à zéro 5 %                |
+| `python3 main.py comparer --etape 2 --oubli 0.2`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Mémoire illimitée, remise à zéro 20 %                |
+
+Une mémoire propre à chaque agent (longueur tirée au hasard entre MIN et MAX) est aussi disponible, mais n'a pas été retenue pour les mesures : `python3 main.py comparer --etape 2 --memoire-variable 1 20`
 
 ### Voisinage
 
-_(à compléter par : ...)_
+Les agents sont placés sur un anneau : chacun a deux voisins (gauche et droite). Dans un ordre aléatoire, chaque agent est apparié à un voisin libre tiré au hasard ; un agent sans voisin libre ne joue pas ce tour. La modification seule correspond à la mémoire illimitée (jeu de base) ; elle est aussi croisée avec les longueurs de mémoire de la modification précédente.
 
 | Commande | Résultat |
 |---|---|
-| `python3 main.py comparer --etape 2 --anneau` | _(à compléter)_ |
+| `python3 main.py comparer --etape 2 --anneau` | Anneau, mémoire illimitée (modification seule) |
+| `python3 main.py comparer --etape 2 --anneau --memoire 5`                                              | Anneau, mémoire 5                |
+| `python3 main.py comparer --etape 2 --anneau --memoire 10`                                                                                                       | 	Anneau, mémoire 10                |
+| `python3 main.py comparer --etape 2 --anneau --memoire 50`                                                                                                                                                                 | Anneau, mémoire 50                |
 
 ## Organisation du code
 
@@ -127,4 +146,4 @@ _(à compléter par : ...)_
 Un journal par étudiant, distinct de celui de la partie 1 :
 
 - Hao LI: `Hao_LI_Journal.pdf`
-- _(nom 2)_ : `...pdf`
+- Aoto TAGA : `journal_de_bord_Aoto_TAGA_partie2.pdf`
