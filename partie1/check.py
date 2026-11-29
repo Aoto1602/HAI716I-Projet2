@@ -1,6 +1,5 @@
 # check.py / un test sur les codes existent
 import random
-
 from partie1.Jeu.jeu import Config, play_game         
 from partie1.Jeu.strategie.strat_tit_for_tat import TIT_FOR_TAT        
 from partie1.Jeu.strategie.strat_all_d import ALL_D               

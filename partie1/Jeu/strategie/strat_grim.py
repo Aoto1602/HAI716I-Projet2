@@ -1,8 +1,6 @@
 
 from partie1.Jeu.strategie.strategy import Strategy
 
-
-
 class GRIM(Strategy):
     """GRIM TRIGGER (rancunière)
 
