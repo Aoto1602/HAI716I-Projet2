@@ -1,9 +1,5 @@
-<<<<<<<< HEAD:partie1/Jeu/Jeu/strategie/strat_tf2t.py
-from partie1.Jeu.Jeu.strategie.strategy import Strategy
-========
-from partie1.Jeu.strategie.strategy import Strategy
->>>>>>>> origin/aoto:partie1/Jeu/strategie/strat_tf2t.py
 
+from partie1.Jeu.strategie.strategy import Strategy
 
 class TF2T(Strategy):
     """TIT-FOR-TWO-TATS(trouvé sur internet)
