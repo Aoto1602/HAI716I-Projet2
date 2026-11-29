@@ -2,18 +2,18 @@
 import argparse
 
 import teeshirt
-from regles.majorite_simple import MAJORITE_SIMPLE
+#from regles.majorite_simple import MAJORITE_SIMPLE
 from regles.communication_succes import COMMUNICATION_SUCCES
 from regles.plus_forte_recompense_cumulee import PLUS_FORTE_RECOMPENSE_CUMULEE
 
 
 
 from regles.imitation import IMITATION
-from regles.win_stay_lose_shift import WIN_STAY_LOSE_SHIFT
+
 from regles.majorite_seuil import MAJORITE_SEUIL
 
-REGLES_ETAPE1 = [MAJORITE_SIMPLE, COMMUNICATION_SUCCES, PLUS_FORTE_RECOMPENSE_CUMULEE]
-NOUVELLES_REGLES = [IMITATION, WIN_STAY_LOSE_SHIFT, MAJORITE_SEUIL]
+REGLES_ETAPE1 = [COMMUNICATION_SUCCES, PLUS_FORTE_RECOMPENSE_CUMULEE]
+NOUVELLES_REGLES = [IMITATION,  MAJORITE_SEUIL]
 REGLES_ETAPE2 = REGLES_ETAPE1 + NOUVELLES_REGLES
 
 # toutes les règles par leur nom (attribut nom de la classe), pour --regles et --regle
@@ -79,7 +79,7 @@ if __name__ == "__main__":
                         help="comparer : 1 = règles du cours, 2 = règles du cours + nouvelles règles")
     parser.add_argument("--regles", nargs="+", choices=REGLES, metavar="REGLE",
                         help=f"comparer : règles à comparer (remplace --etape), parmi {', '.join(REGLES)}")
-    parser.add_argument("--regle", choices=REGLES, default=MAJORITE_SIMPLE.nom, metavar="REGLE",
+    parser.add_argument("--regle", choices=REGLES, default=COMMUNICATION_SUCCES.nom, metavar="REGLE",
                         help=f"partie : règle jouée, parmi {', '.join(REGLES)}")
     parser.add_argument("--graine", type=int, default=0, help="partie : numéro de la partie montrée")
     parser.add_argument("--graines", type=int, default=100, help="comparer : nombre de parties par règle")
