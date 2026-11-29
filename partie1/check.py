@@ -5,7 +5,6 @@ from partie1.Jeu.jeu import Config, play_game
 from partie1.Jeu.strategie.strat_tit_for_tat import TIT_FOR_TAT        
 from partie1.Jeu.strategie.strat_all_d import ALL_D               
 
-
 cfg = Config()
 s1, s2 = play_game(TIT_FOR_TAT(), ALL_D(), 10, cfg, random.Random(0))
 print(s1, s2)
