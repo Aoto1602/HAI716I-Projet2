@@ -1,6 +1,5 @@
 import argparse
 
-
 from partie1.Jeu.jeu import C,D,Config, compare, print_matrix, print_ranking, tournament      
 from partie1.Jeu.strategie.strat_all_d import ALL_D
 from partie1.Jeu.strategie.strat_joss import JOSS
@@ -11,7 +10,6 @@ from partie1.Jeu.strategie.strat_tit_for_tat import TIT_FOR_TAT
 from partie1.Jeu.strategie.strat_grim import GRIM
 from partie1.Jeu.strategie.strat_pavlov import PAVLOV
 from partie1.Jeu.strategie.strat_tf2t import TF2T
-
 
 
 etape1 = [ALL_D, RANDOM, TIT_FOR_TAT, TESTER, JOSS]

@@ -1,4 +1,3 @@
-
 from partie1.Jeu.strategie.strategy import Strategy
 
 # C ou D au hasard, une chance sur deux : sert de témoin

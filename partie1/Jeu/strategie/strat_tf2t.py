@@ -1,5 +1,5 @@
-
 from partie1.Jeu.strategie.strategy import Strategy
+
 
 class TF2T(Strategy):
     """TIT-FOR-TWO-TATS(trouvé sur internet)
