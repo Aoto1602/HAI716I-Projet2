@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 import random
 
+<<<<<<<< HEAD:partie1/Jeu/Jeu/jeu.py
 from partie1.Jeu.Jeu.strategie.strat_all_d import ALL_D
 from partie1.Jeu.Jeu.strategie.strat_joss import JOSS
 from partie1.Jeu.Jeu.strategie.strat_random import RANDOM
@@ -10,6 +11,16 @@ from partie1.Jeu.Jeu.strategie.strat_tit_for_tat import TIT_FOR_TAT
 from partie1.Jeu.Jeu.strategie.strat_pavlov import PAVLOV
 from partie1.Jeu.Jeu.strategie.strat_grim import GRIM
 from partie1.Jeu.Jeu.strategie.strat_tf2t import TF2T
+========
+from partie1.Jeu.strategie.strat_all_d import ALL_D
+from partie1.Jeu.strategie.strat_joss import JOSS
+from partie1.Jeu.strategie.strat_random import RANDOM
+from partie1.Jeu.strategie.strat_tester import TESTER
+from partie1.Jeu.strategie.strat_tit_for_tat import TIT_FOR_TAT
+from partie1.Jeu.strategie.strat_pavlov import PAVLOV
+from partie1.Jeu.strategie.strat_grim import GRIM
+from partie1.Jeu.strategie.strat_tf2t import TF2T
+>>>>>>>> origin/aoto:partie1/Jeu/jeu.py
 
 
 C, D = "C", "D"

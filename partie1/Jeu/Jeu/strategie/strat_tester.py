@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:partie1/Jeu/Jeu/strategie/strat_tester.py
 from partie1.Jeu.Jeu.strategie.strategy import Strategy
+========
+from partie1.Jeu.strategie.strategy import Strategy
+>>>>>>>> origin/aoto:partie1/Jeu/strategie/strat_tester.py
 
 # D au premier tour. Si l'adversaire riposte, joue TIT-FOR-TAT ; sinon répète C, C, D
 class TESTER(Strategy):

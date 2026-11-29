@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:partie1/Jeu/Jeu/strategie/strat_joss.py
 from partie1.Jeu.Jeu.strategie.strategy import Strategy
+========
+from partie1.Jeu.strategie.strategy import Strategy
+>>>>>>>> origin/aoto:partie1/Jeu/strategie/strat_joss.py
 # TIT-FOR-TAT, mais remplace C par D une fois sur dix
 class JOSS(Strategy):
     name = "JOSS"
