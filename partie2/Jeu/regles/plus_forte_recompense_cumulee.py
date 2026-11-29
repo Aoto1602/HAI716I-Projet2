@@ -1,7 +1,7 @@
-from partie2.Jeu.regles.regle import REGLE
+from regles.regle import REGLE
 
 class PLUS_FORTE_RECOMPENSE_CUMULEE(REGLE):
-    nom = "Plus forte récompense cumulée"
+    nom = "Plus_forte_recompense_cumulee"
 
     def choisir(self, couleur, couleurs_vues, points, rng):
         bilan = {"R": 0, "B": 0}

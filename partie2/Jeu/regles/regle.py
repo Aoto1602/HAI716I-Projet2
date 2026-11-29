@@ -1,5 +1,6 @@
 class REGLE:
     nom = " - "
+    communique = False
 
     def reinitialiser(self):
         pass

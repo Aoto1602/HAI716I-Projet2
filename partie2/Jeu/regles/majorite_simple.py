@@ -1,8 +1,8 @@
-from partie2.Jeu.regles.regle import REGLE
+from regles.regle import REGLE
 
 
 class MAJORITE_SIMPLE(REGLE):
-    nom = "Majorité simple"
+    nom = "Majorite_simple"
 
     def choisir(self, couleur, couleurs_vues, points, rng):
             nb_R = couleurs_vues.count("R")

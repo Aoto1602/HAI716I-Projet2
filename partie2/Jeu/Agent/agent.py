@@ -2,6 +2,11 @@ from collections import deque
 
 
 class AGENT:
+
+    tetu = False    # l'agent ne change pas de couleur, même s'il perd
+    prefere = None  # couleur préférée (R ou B) pour l'asymétrique
+    couleur_gagnante = None # communication sur succès : couleur qui a fait gagner l'agent au tour précédent (None si pas joué ou perdu)
+
     def __init__(self, id, regle, couleur, taille_memoire):
         self.id = id
         self.regle = regle
@@ -19,4 +24,4 @@ class AGENT:
 
     def choisir_couleur(self, rng):
         # tuple pour éviter la modification de la mémoire par la règle
-        self.couelur = self.regle.choisir(self.couleur, tuple(self.couleurs_vues), tuple(self.points), rng)
+        self.couleur = self.regle.choisir(self.couleur, tuple(self.couleurs_vues), tuple(self.points), rng)
