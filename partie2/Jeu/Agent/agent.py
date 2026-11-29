@@ -22,6 +22,11 @@ class AGENT:
  
     def recevoir_couleur(self, couleur_vue):
         self.couleurs_vues.append(couleur_vue)
+        self.points.append(None)
+
+    def oublier(self):
+        self.couleurs_vues.clear()
+        self.points.clear()
  
     def choisir_couleur(self, rng):
         # tuple pour éviter la modification de la mémoire par la règle

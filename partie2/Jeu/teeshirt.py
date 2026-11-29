@@ -17,16 +17,21 @@ class Config:
     seed: int = 42             # graine de base : les parties utilisent "42-0", "42-1", ...
     n_graines: int = 100       # nombre de parties par mesure
 
-    # étape 3 (désactivé par défaut = jeu de base)
     part_tetus: float = 0.0    # part des agents qui ne changent jamais de couleur
     anneau: bool = False       # True : chacun ne joue qu'avec un de ses deux voisins sur un anneau
     asymetrique: bool = False  # True : la moitié préfère le rouge, l'autre le bleu
     gain_prefere: int = 3      # gain asymétrique : même couleur, et c'est ma couleur préférée
     gain_autre: int = 2        # gain asymétrique : même couleur, mais pas ma préférée
+    memoire_variable: tuple = None  # (min, max) : longeur de la mémoire aléatoire entre min et max pour chaque agent
+    proba_oubli: float = 0.0  # probabilité d'oublier toute sa mémoire à chaque tour (remise à zéro)
 
     def __post_init__(self):
         if not 0 <= self.part_tetus < 1:
             raise ValueError("part_tetus doit être entre 0 et 1 (exclu)")
+        if not 0 <= self.proba_oubli <= 1:
+            raise ValueError("proba_oubli doit être entre 0 et 1")
+        if self.memoire_variable is not None and not 1 <= self.memoire_variable[0] <= self.memoire_variable[1]:
+            raise ValueError("memoire_variable doit être (min, max) avec 1 <= min <= max")
 
     # texte pour le journal : seulement les paramètres qui diffèrent du jeu de base
     def protocole(self):
@@ -77,11 +82,16 @@ def creer_population(regle_classe, cfg, rng):
         for rang, i in enumerate(melange):
             preferences[i] = R if rang < n // 2 else B       # moitié rouge, moitié bleu
 
+    memoires = [cfg.memoire] * n
+    if cfg.memoire_variable is not None:
+        mini, maxi = cfg.memoire_variable
+        memoires = [rng.randint(mini, maxi) for _ in range(n)]
+
     agents = []
     for i in range(n):
         regle = regle_classe()
         regle.reinitialiser()
-        agent = AGENT(i, regle, couleurs[i], cfg.memoire)
+        agent = AGENT(i, regle, couleurs[i], memoires[i])
         agent.tetu = i in tetus
         agent.prefere = preferences[i]
         agents.append(agent)
@@ -95,7 +105,7 @@ def former_paires(agents, rng):
     return [(melange[k], melange[k + 1]) for k in range(0, len(melange) - 1, 2)]
 
 
-# étape 3, voisinage : les agents sont sur un anneau, chacun a deux voisins (gauche et droite).
+# voisinage : les agents sont sur un anneau, chacun a deux voisins (gauche et droite).
 # Dans un ordre aléatoire, chaque agent libre est apparié à un voisin libre tiré au hasard ;
 # sans voisin libre, il ne joue pas ce tour.
 def paires_anneau(agents, rng):
@@ -143,6 +153,12 @@ def jouer_tour(agents, rng, cfg=JEU_DE_BASE):
     for agent in joueurs:
         if not agent.tetu:
             agent.choisir_couleur(rng)
+
+    # un agent peut oublier toute sa mémoire avec une certaine probabilité (remise à zéro)
+    if cfg.proba_oubli > 0:
+        for agent in agents:
+            if rng.random() < cfg.proba_oubli:
+                agent.oublier()
     return paires
 
 

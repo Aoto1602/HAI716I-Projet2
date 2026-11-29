@@ -13,7 +13,7 @@ from regles.win_stay_lose_shift import WIN_STAY_LOSE_SHIFT
 from regles.majorite_seuil import MAJORITE_SEUIL
 
 REGLES_ETAPE1 = [MAJORITE_SIMPLE, COMMUNICATION_SUCCES, PLUS_FORTE_RECOMPENSE_CUMULEE]
-NOUVELLES_REGLES = [IMITATION, WIN_STAY_LOSE_SHIFT, MAJORITE_SEUIL] # les règles de l'étape 2 (à compléter)
+NOUVELLES_REGLES = [IMITATION, WIN_STAY_LOSE_SHIFT, MAJORITE_SEUIL]
 REGLES_ETAPE2 = REGLES_ETAPE1 + NOUVELLES_REGLES
 
 # toutes les règles par leur nom (attribut nom de la classe), pour --regles et --regle
@@ -33,11 +33,11 @@ def nombre(valeur, fmt):
 def comparer_regles(regles, cfg):
     afficher_protocole(cfg)
     print(f"{cfg.n_graines} parties par règle (graines {cfg.seed}-0 à {cfg.seed}-{cfg.n_graines - 1})\n")
-    print(f"{'règle':<20}{'convergées':>12}{'médiane':>9}{'moyenne':>9}{'min':>6}{'max':>6}"
+    print(f"{'règle':<32}{'convergées':>12}{'médiane':>9}{'moyenne':>9}{'min':>6}{'max':>6}"
           f"{'rouge':>7}{'bleu':>6}{'majorité gagne':>16}")
     for regle in regles:
         m = teeshirt.resume(teeshirt.jouer_plusieurs(regle, cfg))
-        print(f"{regle.nom:<20}{m['convergees']:>8}/{m['parties']:<3}"
+        print(f"{regle.nom:<32}{m['convergees']:>8}/{m['parties']:<3}"
               f"{nombre(m['tours_median'], '.1f'):>9}{nombre(m['tours_moyen'], '.1f'):>9}"
               f"{nombre(m['tours_min'], 'd'):>6}{nombre(m['tours_max'], 'd'):>6}"
               f"{m['victoires_rouge']:>7}{m['victoires_bleu']:>6}"
@@ -65,11 +65,13 @@ def montrer_partie(regle, cfg, graine):
 def config_teeshirt(args):
     return teeshirt.Config(nb_agents=args.agents, memoire=args.memoire, max_tours=args.max_tours,
                            seed=args.seed, n_graines=args.graines, part_tetus=args.tetus,
-                           anneau=args.anneau, asymetrique=args.asymetrique)
+                           anneau=args.anneau, asymetrique=args.asymetrique,
+                           memoire_variable=tuple(args.memoire_variable) if args.memoire_variable else None,
+                           proba_oubli=args.oubli)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Partie 2 : jeu du tee-shirt")
+    parser = argparse.ArgumentParser(description="jeu du tee-shirt")
     parser.add_argument("commande", choices=["comparer", "partie"],
                         help="comparer : compare les règles sur plusieurs parties ; "
                              "partie : montre une partie tour par tour")
@@ -85,9 +87,13 @@ if __name__ == "__main__":
     parser.add_argument("--agents", type=int, default=100, help="taille de la population")
     parser.add_argument("--memoire", type=int, default=None, help="tours retenus par agent")
     parser.add_argument("--max-tours", type=int, default=1000, help="arrêt des parties sans convergence")
-    parser.add_argument("--tetus", type=float, default=0.0, help="étape 3 : part de têtus (ex. 0.05)")
-    parser.add_argument("--anneau", action="store_true", help="étape 3 : voisinage en anneau")
-    parser.add_argument("--asymetrique", action="store_true", help="étape 3 : gains 3 / 2 selon la préférence")
+    parser.add_argument("--tetus", type=float, default=0.0, help="part de têtus (ex. 0.05)")
+    parser.add_argument("--anneau", action="store_true", help="voisinage en anneau")
+    parser.add_argument("--asymetrique", action="store_true", help="gains 3 / 2 selon la préférence")
+    parser.add_argument("--memoire-variable", type=int, nargs=2, metavar=("MIN", "MAX"),
+                        help="longueur de mémoire tirée au hasard entre MIN et MAX pour chaque agent")
+    parser.add_argument("--oubli", type=float, default=0.0,
+                        help="probabilité qu'un agent oublie toute sa mémoire à chaque tour (ex. 0.05)")
     args = parser.parse_args()
 
     if args.commande == "comparer":
