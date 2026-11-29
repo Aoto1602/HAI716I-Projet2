@@ -6,8 +6,14 @@ from regles.majorite_simple import MAJORITE_SIMPLE
 from regles.communication_succes import COMMUNICATION_SUCCES
 from regles.plus_forte_recompense_cumulee import PLUS_FORTE_RECOMPENSE_CUMULEE
 
+
+
+from regles.imitation import IMITATION
+from regles.win_stay_lose_shift import WIN_STAY_LOSE_SHIFT
+from regles.majorite_seuil import MAJORITE_SEUIL
+
 REGLES_ETAPE1 = [MAJORITE_SIMPLE, COMMUNICATION_SUCCES, PLUS_FORTE_RECOMPENSE_CUMULEE]
-NOUVELLES_REGLES = [] # les règles de l'étape 2 (à compléter)
+NOUVELLES_REGLES = [IMITATION, WIN_STAY_LOSE_SHIFT, MAJORITE_SEUIL] # les règles de l'étape 2 (à compléter)
 REGLES_ETAPE2 = REGLES_ETAPE1 + NOUVELLES_REGLES
 
 # toutes les règles par leur nom (attribut nom de la classe), pour --regles et --regle
